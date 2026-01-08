@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eiger Adventure - Perlengkapan outdoor terbaik untuk menaklukkan alam. Tahan lama, nyaman, dan bergaransi.">
+    <meta name="keywords" content="Eiger, Adventure, Outdoor, Hiking, Camping, Sepatu Gunung, Tas Gunung">
+    <title>Eiger Adventure | Siap Menantang Alam</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABEL & RESET --- */
+        :root {
+            /* Palet Warna Earth Tones + Eiger Orange */
+            --primary-color: #2E4A33; /* Deep Forest Green */
+            --secondary-color: #5C4033; /* Earthy Brown */
+            --accent-color: #FF6B00; /* Eiger Orange */
+            --text-dark: #333333;
+            --text-light: #F4F4F4;
+            --bg-light: #F9F9F9;
+            --white: #FFFFFF;
+            --overlay-color: rgba(0, 0, 0, 0.6);
+            
+            /* Spacing & Layout */
+            --container-width: 1200px;
+            --header-height: 80px;
+            --border-radius: 8px;
+            
+            /* Typography */
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: --font-body, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: var(--font-body);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #e65c00;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* --- PAGE STRUCTURE (SPA) --- */
+        main {
+            margin-top: var(--header-height);
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .page-section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+            padding-bottom: 60px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME HERO --- */
+        .hero {
+            height: calc(100vh - var(--header-height));
+            background-image: linear-gradient(var(--overlay-color), var(--overlay-color)), url('https://z-cdn-media.chatglm.cn/files/a3013d17-fa2c-4890-b4cf-d82a58c4b530.jpeg?auth_key=1867861195-7ccdf87dea6e4abcba795967b04a9e1f-0-ee86d6d01e275bf7fe087d3b7ae59f6f');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* --- PRODUCTS --- */
+        .products {
+            padding: 60px 0;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-cat {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-btn {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .card-btn:hover {
+            background-color: #233a28;
+        }
+
+        /* --- FLYER --- */
+        .flyer-section {
+            padding: 80px 0;
+            background-color: #f0f4f1;
+            text-align: center;
+        }
+
+        .flyer-preview {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .flyer-instruction {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-color);
+            text-align: left;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- VIDEO --- */
+        .video-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .video-wrapper {
+            max-width: 400px; /* Short is vertical */
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            background: black;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            aspect-ratio: 9/16;
+            border: none;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* --- ABOUT & CONTACT --- */
+        .about-contact {
+            padding: 60px 0;
+        }
+
+        .ac-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form input, .contact-form textarea, .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            font-size: 1.2rem;
+            margin-right: 15px;
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- MODALS --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 4px;
+            animation: zoomIn 0.3s;
+        }
+
+        @keyframes zoomIn {
+            from {transform: scale(0.8);}
+            to {transform: scale(1);}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: var(--header-height);
+                right: 0;
+                height: calc(100vh - var(--header-height));
+                background-color: var(--white);
+                flex-direction: column;
+                width: 70%;
+                padding: 40px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .ac-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo" onclick="navigateTo('home')">EIGER <span>ADVENTURE</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" onclick="navigateTo('home')" class="active">Home</a></li>
+                    <li><a href="#produk" onclick="navigateTo('produk')">Produk</a></li>
+                    <li><a href="#flyer" onclick="navigateTo('flyer')">Flyer</a></li>
+                    <li><a href="#video" onclick="navigateTo('video')">Video</a></li>
+                    <li><a href="#galeri" onclick="navigateTo('galeri')">Galeri</a></li>
+                    <li><a href="#kontak" onclick="navigateTo('kontak')">Kontak</a></li>
+                </ul>
+                <div class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HALAMAN: HOME -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Eiger Adventure — Siap Menantang Alam</h1>
+                    <p>Perlengkapan tahan lama. Nyaman. Untuk semua medan.</p>
+                    <button class="btn" onclick="navigateTo('produk')">Lihat Koleksi</button>
+                </div>
+            </div>
+            
+            <div class="features container">
+                <h2 class="section-title">Kenapa Memilih Kami?</h2>
+                <p class="section-subtitle">Standar kualitas tinggi untuk setiap petualangan Anda.</p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h3>Material Terbaik</h3>
+                        <p>Dibuat dengan bahan berkualitas tinggi yang tahan lama dan aman.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-cloud-rain feature-icon"></i>
+                        <h3>Tahan Cuaca</h3>
+                        <p>Teknologi waterproof dan windproof untuk perlindungan maksimal.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-medal feature-icon"></i>
+                        <h3>Garansi 2 Tahun</h3>
+                        <p>Jaminan kualitas produk dengan garansi resmi pabrik.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-outline" style="border-color: var(--accent-color); color: var(--accent-color);" onclick="navigateTo('flyer')">Unduh Flyer Promosi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN: PRODUK -->
+        <section id="produk" class="page-section container products">
+            <h2 class="section-title">Koleksi Produk</h2>
+            <p class="section-subtitle">Temukan perlengkapan yang tepat untuk aktivitas outdoor Anda.</p>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">Semua</button>
+                <button class="filter-btn" onclick="filterProducts('hiking')">Hiking</button>
+                <button class="filter-btn" onclick="filterProducts('climbing')">Climbing</button>
+                <button class="filter-btn" onclick="filterProducts('camping')">Camping</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Produk 1: Shoes -->
+                <div class="product-card" data-category="hiking climbing">
+                    <div class="product-img">
+                        <img src="https://z-cdn-media.chatglm.cn/files/dd1e70d9-951e-4828-9d94-1eda32f859cc.jpeg?auth_key=1867861195-2460aaa660c945499138a3894b8b57b4-0-72cbc9b4b091015ad2bc77dc71da86cc" alt="Eiger One Shoe Outdoor" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Hiking</div>
+                        <h3 class="product-title">One Shoe Roads to Rocks</h3>
+                        <p class="product-desc">Sepatu serbaguna dengan sol anti-slip yang nyaman untuk jalur aspal hingga bebatuan.</p>
+                        <button class="card-btn">Beli / Lebih Lanjut</button>
+                    </div>
+                </div>
+
+                <!-- Produk 2: Backpack -->
+                <div class="product-card" data-category="hiking camping">
+                    <div class="product-img">
+                        <img src="https://z-cdn-media.chatglm.cn/files/99eed115-cd91-439b-9ce9-f35c46cbe8bb.jpeg?auth_key=1867861195-6c94f62df13145429735ebade9e53ff4-0-d31e1d1e92f8d2e916d4ab11c6572323" alt="Spider Rock Backpack" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Camping</div>
+                        <h3 class="product-title">Spider Rock 22L & 30L</h3>
+                        <p class="product-desc">Tas gunung dengan fitur water repellent, raincover, dan kompartemen water bladder.</p>
+                        <button class="card-btn">Beli / Lebih Lanjut</button>
+                    </div>
+                </div>
+
+                <!-- Produk 3: Outfit (Placeholder logic since we used images for other cards, reusing context image) -->
+                <div class="product-card" data-category="hiking">
+                    <div class="product-img">
+                        <img src="https://z-cdn-media.chatglm.cn/files/8b6cb549-fc9b-43cb-a7e7-afee901787a6.jpeg?auth_key=1867861195-2de6a6a35ddf411782eec2fcd81cf0e0-0-0497e479ab742dca8861d49029e99960" alt="Outdoor Outfit Set" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Hiking</div>
+                        <h3 class="product-title">Outdoor Essential Set</h3>
+                        <p class="product-desc">Paket busana hiking bernapas ringan dan nyaman untuk perjalanan jauh.</p>
+                        <button class="card-btn">Beli / Lebih Lanjut</button>
+                    </div>
+                </div>
+                
+                 <!-- Produk 4: Promo Poster (Concept) -->
+                 <div class="product-card" data-category="camping">
+                    <div class="product-img">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a3013d17-fa2c-4890-b4cf-d82a58c4b530.jpeg?auth_key=1867861195-7ccdf87dea6e4abcba795967b04a9e1f-0-ee86d6d01e275bf7fe087d3b7ae59f6f" alt="Eiger Tropical Adventure Promo" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Promo</div>
+                        <h3 class="product-title">Tropical Adventure Pack</h3>
+                        <p class="product-desc">Paket spesial penjelajahan hutan tropis dengan perlengkapan lengkap.</p>
+                        <button class="card-btn">Beli / Lebih Lanjut</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN: FLYER -->
+        <section id="flyer" class="page-section flyer-section">
+            <div class="container">
+                <h2 class="section-title">Promosi Eksklusif</h2>
+                <p class="section-subtitle">Dapatkan penawaran terbaik dengan mengunduh flyer kami.</p>
+                
+                <div class="flyer-preview">
+                    <!-- Using the first image as the Flyer representation -->
+                    <img src="https://z-cdn-media.chatglm.cn/files/a3013d17-fa2c-4890-b4cf-d82a58c4b530.jpeg?auth_key=1867861195-7ccdf87dea6e4abcba795967b04a9e1f-0-ee86d6d01e275bf7fe087d3b7ae59f6f" alt="Preview Flyer Eiger">
+                </div>
+
+                <div class="flyer-instruction">
+                    <h3><i class="fas fa-info-circle"></i> Instruksi Penggunaan</h3>
+                    <p>Flyer ini berlaku untuk promosi offline di toko tertentu. Silakan tunjukkan flyer digital atau cetak kepada kasir saat melakukan pembayaran. Berlaku 1 – 31 Desember 2030.</p>
+                </div>
+
+                <a href="https://drive.google.com/drive/folders/1FBQWJvKfW40_zN8iwbxQpBs4UMj2PcsJ" target="_blank" class="btn" rel="noopener noreferrer">
+                    <i class="fas fa-download"></i> Unduh Flyer Promosi
+                </a>
+            </div>
+        </section>
+
+        <!-- HALAMAN: VIDEO -->
+        <section id="video" class="page-section video-section container">
+            <h2 class="section-title">Video Petualangan</h2>
+            <p class="section-subtitle">Intip keseruan aktivitas outdoor dengan perlengkapan Eiger.</p>
+            
+            <div class="video-wrapper">
+                <!-- Menggunakan iframe YouTube Shorts -->
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.youtube.com/embed/9N6A1Fa-5r0" 
+                    title="Eiger Adventure Short" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <a href="https://youtube.com/shorts/9N6A1Fa-5r0?si=q9aHY2yNVDJA8w7w" target="_blank" class="btn btn-outline" style="color: var(--accent-color); border-color: var(--accent-color);">
+                    <i class="fab fa-youtube"></i> Tonton di YouTube
+                </a>
+            </div>
+        </section>
+
+        <!-- HALAMAN: GALERI -->
+        <section id="galeri" class="page-section container">
+            <h2 class="section-title">Galeri Aktivitas</h2>
+            <p class="section-subtitle">Inspirasi dari komunitas pecinta alam Eiger.</p>
+
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/8b6cb549-fc9b-43cb-a7e7-afee901787a6.jpeg?auth_key=1867861195-2de6a6a35ddf411782eec2fcd81cf0e0-0-0497e479ab742dca8861d49029e99960" alt="Pendaki di tangga alam">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/dd1e70d9-951e-4828-9d94-1eda32f859cc.jpeg?auth_key=1867861195-2460aaa660c945499138a3894b8b57b4-0-72cbc9b4b091015ad2bc77dc71da86cc" alt="Detail sepatu outdoor gantung">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/99eed115-cd91-439b-9ce9-f35c46cbe8bb.jpeg?auth_key=1867861195-6c94f62df13145429735ebade9e53ff4-0-d31e1d1e92f8d2e916d4ab11c6572323" alt="Tas gunung dan perlengkapan">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <!-- Gallery Item 4 (Reusing hero for variety) -->
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a3013d17-fa2c-4890-b4cf-d82a58c4b530.jpeg?auth_key=1867861195-7ccdf87dea6e4abcba795967b04a9e1f-0-ee86d6d01e275bf7fe087d3b7ae59f6f" alt="Eiger Tropical Adventure Poster">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN: KONTAK -->
+        <section id="kontak" class="page-section container about-contact">
+            <div class="ac-grid">
+                <div class="about-content">
+                    <h2 class="section-title" style="text-align: left;">Tentang Eiger</h2>
+                    <p style="margin-bottom: 20px;">
+                        Eiger Adventure hadir untuk mendampingi setiap langkah petualangan Anda. Misi kami adalah menyediakan perlengkapan outdoor yang tidak hanya fungsional dan tahan cuaca, tetapi juga aman digunakan dalam jangka panjang.
+                    </p>
+                    <p style="margin-bottom: 30px;">
+                        Dengan pengalaman puluhan tahun, kami memadukan teknologi material terkini dengan desain ergonomis untuk menjamin kenyamanan maksimal di medan yang menantang.
+                    </p>
+                    
+                    <div style="background: var(--white); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="color: var(--accent-color);"></i> Kantor Pusat</h4>
+                        <p>Jl. Raya Kopo No. 365, Bandung, Jawa Barat, Indonesia</p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: 10px;"><i class="fas fa-envelope" style="color: var(--accent-color);"></i> Hubungi Kami</h4>
+                        <p>Email: care@eigeradventure.com</p>
+                        <p>Telp: +62 22 1234 5678</p>
+                    </div>
+                </div>
+
+                <div class="contact-area">
+                    <div style="background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-color);">Kirim Pesan</h3>
+                        <form class="contact-form" onsubmit="event.preventDefault(); alert('Terima kasih! Pesan Anda telah kami terima (Demo).');">
+                            <input type="text" placeholder="Nama Lengkap" required>
+                            <input type="email" placeholder="Alamat Email" required>
+                            <select>
+                                <option>Pertanyaan Umum</option>
+                                <option>Status Garansi</option>
+                                <option>Kemitraan Bisnis</option>
+                            </select>
+                            <textarea placeholder="Tulis pesan Anda di sini..." required></textarea>
+                            <button type="submit" class="btn" style="width: 100%;">Kirim Pesan</button>
+                        </form>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="margin-bottom: 10px;">Atau kunjungi toko terdekat kami</p>
+                        <button class="btn btn-outline" style="border-color: var(--primary-color); color: var(--primary-color);">Cari Lokasi Store</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>EIGER ADVENTURE</h4>
+                    <p>Menemani petualangan Anda ke puncak tertinggi dengan perlengkapan terbaik.</p>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Jelajahi</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('produk')">Produk Terbaru</a></li>
+                        <li><a href="#" onclick="navigateTo('flyer')">Promo</a></li>
+                        <li><a href="#" onclick="navigateTo('galeri')">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Panduan Ukuran</a></li>
+                        <li><a href="#">Klaim Garansi</a></li>
+                        <li><a href="#" onclick="navigateTo('kontak')">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 10px;">Dapatkan info promo terbaru.</p>
+                    <div style="display: flex;">
+                        <input type="email" placeholder="Email Anda" style="padding: 10px; border: none; border-radius: 4px 0 0 4px; width: 100%;">
+                        <button style="padding: 10px; border: none; background: var(--accent-color); color: white; border-radius: 0 4px 4px 0; cursor: pointer;">OK</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2030 Eiger Adventure. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // --- 1. Single Page Application Navigation Logic ---
+        function navigateTo(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0); // Scroll to top on page switch
+            }
+
+            // Update Nav Active State
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === '#' + pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const nav = document.getElementById('navLinks');
+            if (nav.classList.contains('nav-active')) {
+                nav.classList.remove('nav-active');
+            }
+        }
+
+        // --- 2. Mobile Menu Toggle ---
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('nav-active');
+        }
+
+        // --- 3. Product Filtering ---
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase() === category || (category === 'all' && btn.innerText === 'Semua')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else {
+                    if (card.getAttribute('data-category').includes(category)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // --- 4. Lightbox Gallery Logic ---
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+
+        function openModal(element) {
+            const img = element.querySelector('img');
+            modal.style.display = "flex";
+            // Small delay to allow display:flex to apply before adding opacity class for transition
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = "none";
+            }, 300); // Wait for transition
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // --- 5. Initial Load Handler ---
+        // Handle browser back/forward buttons roughly
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            if(hash) {
+                navigateTo(hash);
+            }
+        });
+
+        // Initialize based on URL hash or default to home
+        document.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            if(hash) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+        });
+
+    </script>
+</body>
+</html>
